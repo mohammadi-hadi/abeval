@@ -15,7 +15,7 @@
 Eval scores are sample estimates, but they're routinely reported as exact
 numbers: "our prompt scores 76.5%, the old one 63.5%, ship it." On 200 items
 much smaller gaps than that are pure noise. abeval treats an eval like an A/B
-test — confidence intervals for a single run, paired significance tests for
+test: confidence intervals for a single run, paired significance tests for
 comparing two runs on the same items, and sample-size planning *before* you
 spend on inference. Standard library only, no dependencies.
 
@@ -58,8 +58,8 @@ score: 63.5%  [56.6%, 69.9%]  (n=200, 95% CI, wilson)
 ```
 
 Binary metrics get a Wilson score interval, continuous metrics a t interval
-(or `--bootstrap`). If your items aren't independent — 5 questions generated
-from each source document, say — pass `--cluster-key document` and the
+(or `--bootstrap`). If your items aren't independent (5 questions generated
+from each source document, say), pass `--cluster-key document` and the
 interval widens to account for within-cluster correlation.
 
 ## How many items do I need?
@@ -143,9 +143,9 @@ exchangeability and makes no normality assumption. The paired t and McNemar
 values are printed alongside because reviewers ask for them.
 
 The approach follows Miller,
-["Adding Error Bars to Evals"](https://arxiv.org/abs/2411.00640) (2024) —
-report standard errors, use paired designs, plan sample sizes — packaged as a
-tool you can point at result files.
+["Adding Error Bars to Evals"](https://arxiv.org/abs/2411.00640) (2024):
+report standard errors, use paired designs, plan sample sizes. abeval packages
+it as a tool you can point at result files.
 
 ## Honest limitations
 
@@ -189,4 +189,4 @@ always resolves to the latest version; structured metadata is in
 
 ## License
 
-MIT — see [LICENSE](https://github.com/mohammadi-hadi/abeval/blob/main/LICENSE).
+MIT: see [LICENSE](https://github.com/mohammadi-hadi/abeval/blob/main/LICENSE).
